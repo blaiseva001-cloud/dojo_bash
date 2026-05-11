@@ -1,0 +1,443 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+:root{--bash-green:#1D9E75;--bash-amber:#BA7517;--bash-red:#A32D2D;--bash-blue:#185FA5;--bash-purple:#534AB7}
+*{box-sizing:border-box;margin:0;padding:0}
+.dojo-wrap{font-family:'Rajdhani',sans-serif;padding:0 0 2rem;max-width:680px}
+.dojo-header{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.dojo-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1D9E75,#534AB7,#BA7517,#A32D2D,#1D9E75);background-size:200%;animation:stripe 3s linear infinite}
+@keyframes stripe{to{background-position:200% 0}}
+.dojo-title{font-size:28px;font-weight:700;color:var(--color-text-primary);letter-spacing:1px;line-height:1.1}
+.dojo-title span{color:var(--bash-green)}
+.dojo-subtitle{font-size:14px;color:var(--color-text-secondary);margin-top:6px;font-family:'Share Tech Mono',monospace}
+.dojo-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1.25rem}
+.meta-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.meta-val{font-size:20px;font-weight:700;color:var(--color-text-primary)}
+.meta-val.g{color:var(--bash-green)}.meta-val.a{color:var(--bash-amber)}.meta-val.p{color:var(--bash-purple)}.meta-val.r{color:var(--bash-red)}
+.meta-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.neural-strip{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+.neural-tag{font-size:12px;font-family:'Share Tech Mono',monospace;padding:5px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.neural-tag.active-t{border-color:#1D9E75;color:#0F6E56;background:#E1F5EE}
+.neural-tag.active-t-d{border-color:#085041;color:#9FE1CB;background:#04342C}
+
+.day-nav{display:flex;gap:6px;margin-bottom:1.25rem;overflow-x:auto;padding-bottom:4px}
+.day-nav::-webkit-scrollbar{height:3px}.day-nav::-webkit-scrollbar-track{background:transparent}.day-nav::-webkit-scrollbar-thumb{background:var(--color-border-tertiary);border-radius:2px}
+.dnav-btn{flex-shrink:0;padding:6px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.dnav-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.dnav-btn.sel{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.dnav-btn .dbadge{display:inline-block;width:18px;height:18px;border-radius:50%;font-size:10px;line-height:18px;text-align:center;margin-right:5px;font-weight:700}
+.d1 .dbadge{background:#E1F5EE;color:#0F6E56}.d2 .dbadge{background:#E6F1FB;color:#185FA5}.d3 .dbadge{background:#EEEDFE;color:#534AB7}.d4 .dbadge{background:#FAEEDA;color:#BA7517}.d5 .dbadge{background:#FBEAF0;color:#993556}.d6 .dbadge{background:#FCEBEB;color:#A32D2D}.d7 .dbadge{background:#EAF3DE;color:#3B6D11}
+
+.day-panel{display:none}.day-panel.active{display:block}
+.day-hero{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem;background:var(--color-background-secondary)}
+.day-number{font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--color-text-secondary);margin-bottom:4px}
+.day-name{font-size:22px;font-weight:700;color:var(--color-text-primary)}
+.day-tagline{font-size:14px;color:var(--color-text-secondary);margin-top:4px}
+.day-badges{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.badge{font-size:11px;font-family:'Share Tech Mono',monospace;padding:3px 8px;border-radius:4px;font-weight:700}
+.badge-g{background:#E1F5EE;color:#0F6E56}.badge-b{background:#E6F1FB;color:#185FA5}.badge-p{background:#EEEDFE;color:#534AB7}.badge-a{background:#FAEEDA;color:#854F0B}.badge-r{background:#FCEBEB;color:#A32D2D}
+
+.section-label{font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin:1rem 0 8px}
+.schedule-grid{display:grid;gap:8px}
+.block{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px}
+.block-time{font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--color-text-secondary)}
+.block-body{}
+.block-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.block-desc{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.block-type{font-size:10px;font-family:'Share Tech Mono',monospace;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.bt-recall{background:#E1F5EE;color:#085041}.bt-feyn{background:#EEEDFE;color:#3C3489}.bt-inter{background:#FAEEDA;color:#633806}.bt-rep{background:#E6F1FB;color:#0C447C}.bt-build{background:#EAF3DE;color:#27500A}
+
+.cmd-block{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:8px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--color-text-primary);overflow-x:auto}
+.cmd-line{margin:3px 0}.cmd-line::before{content:'$ ';color:var(--bash-green)}
+.cmd-comment{color:var(--color-text-secondary)}.cmd-comment::before{content:none!important}
+
+.challenge-box{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px;background:var(--color-background-primary);margin-bottom:8px}
+.challenge-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.challenge-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.difficulty{font-size:10px;font-family:'Share Tech Mono',monospace;padding:2px 7px;border-radius:3px}
+.diff-1{background:#EAF3DE;color:#27500A}.diff-2{background:#FAEEDA;color:#633806}.diff-3{background:#FCEBEB;color:#791F1F}
+.challenge-task{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+
+.techniques-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.tech-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;background:var(--color-background-primary)}
+.tech-icon-wrap{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:16px}
+.tech-g{background:#E1F5EE}.tech-p{background:#EEEDFE}.tech-a{background:#FAEEDA}.tech-b{background:#E6F1FB}
+.tech-name{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:3px}
+.tech-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+.progress-track{margin-bottom:1.5rem}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prog-label{font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--color-text-secondary);width:100px;flex-shrink:0}
+.prog-bar-bg{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.prog-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.prog-pct{font-size:12px;font-family:'Share Tech Mono',monospace;color:var(--color-text-secondary);width:32px;text-align:right}
+
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+.kpi-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.kpi-num{font-size:22px;font-weight:700;color:var(--color-text-primary);font-family:'Share Tech Mono',monospace}
+.kpi-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+
+.sep{height:0.5px;background:var(--color-border-tertiary);margin:1.25rem 0}
+</style>
+
+<div class="dojo-wrap">
+  <h2 class="sr-only">7-Day Bash Hacker Dojo — Neuro-optimised learning blueprint</h2>
+
+  <div class="dojo-header">
+    <div class="dojo-title">⚡ 7-Day <span>Bash Hacker</span> Dojo</div>
+    <div class="dojo-subtitle">// neuro-optimised · zero to god-tier · production-ready</div>
+    <div class="dojo-meta">
+      <div class="meta-card"><div class="meta-val g">7</div><div class="meta-label">DAYS</div></div>
+      <div class="meta-card"><div class="meta-val a">4h</div><div class="meta-label">DAILY</div></div>
+      <div class="meta-card"><div class="meta-val p">4</div><div class="meta-label">TECHNIQUES</div></div>
+      <div class="meta-card"><div class="meta-val r">top 1%</div><div class="meta-label">TARGET</div></div>
+    </div>
+  </div>
+
+  <div class="neural-strip">
+    <div class="neural-tag">🧠 spaced repetition</div>
+    <div class="neural-tag">🔀 interleaving</div>
+    <div class="neural-tag">📖 feynman technique</div>
+    <div class="neural-tag">⚡ active recall</div>
+    <div class="neural-tag active-t">sleep consolidation</div>
+    <div class="neural-tag active-t">deliberate practice</div>
+  </div>
+
+  <div class="techniques-row">
+    <div class="tech-card"><div class="tech-icon-wrap tech-g"><i class="ti ti-refresh" style="font-size:16px;color:#0F6E56" aria-hidden="true"></i></div><div class="tech-name">Active Recall</div><div class="tech-desc">Close the terminal. Type commands from memory. Wrong = retry. Retrieval builds stronger neural paths than re-reading.</div></div>
+    <div class="tech-card"><div class="tech-icon-wrap tech-p"><i class="ti ti-bulb" style="font-size:16px;color:#534AB7" aria-hidden="true"></i></div><div class="tech-name">Feynman Technique</div><div class="tech-desc">Explain each concept out loud as if teaching a 5-year-old. Gaps in your explanation = gaps to close.</div></div>
+    <div class="tech-card"><div class="tech-icon-wrap tech-a"><i class="ti ti-arrows-shuffle" style="font-size:16px;color:#BA7517" aria-hidden="true"></i></div><div class="tech-name">Interleaving</div><div class="tech-desc">Mix today's topic with yesterday's. Avoid blocked practice. Interleaving forces discrimination and deepens retention 40%.</div></div>
+    <div class="tech-card"><div class="tech-icon-wrap tech-b"><i class="ti ti-clock" style="font-size:16px;color:#185FA5" aria-hidden="true"></i></div><div class="tech-name">Spaced Repetition</div><div class="tech-desc">Review prior days' commands at increasing intervals. Day 1 → review on Day 2, 4, 7. Defeats the forgetting curve.</div></div>
+  </div>
+
+  <div class="day-nav" id="dayNav">
+    <button class="dnav-btn d1 sel" onclick="showDay(0)"><span class="dbadge">1</span>Shell DNA</button>
+    <button class="dnav-btn d2" onclick="showDay(1)"><span class="dbadge">2</span>Text Warfare</button>
+    <button class="dnav-btn d3" onclick="showDay(2)"><span class="dbadge">3</span>Script Engine</button>
+    <button class="dnav-btn d4" onclick="showDay(3)"><span class="dbadge">4</span>Process Ops</button>
+    <button class="dnav-btn d5" onclick="showDay(4)"><span class="dbadge">5</span>Net Recon</button>
+    <button class="dnav-btn d6" onclick="showDay(5)"><span class="dbadge">6</span>DevOps Hack</button>
+    <button class="dnav-btn d7" onclick="showDay(6)"><span class="dbadge">7</span>God Mode</button>
+  </div>
+
+  <div id="days">
+
+  <div class="day-panel active" id="day0">
+    <div class="day-hero">
+      <div class="day-number">DAY 01 / 07</div>
+      <div class="day-name">Shell DNA — Navigation & Filesystem Mastery</div>
+      <div class="day-tagline">You learn the bones. No GUI. Terminal only. All day.</div>
+      <div class="day-badges"><span class="badge badge-g">BEGINNER UNLOCK</span><span class="badge badge-b">ACTIVE RECALL</span><span class="badge badge-p">FEYNMAN</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-green)">28</div><div class="kpi-lbl">Commands to master</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-blue)">4h</div><div class="kpi-lbl">Total daily time</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-purple)">3×</div><div class="kpi-lbl">Recall cycles</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–06:45</div><div class="block-body"><div class="block-title">Cold Boot: Filesystem Navigation</div><div class="block-desc">cd, ls, pwd, tree, find, locate — type 10× each from scratch</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">07:00–07:45</div><div class="block-body"><div class="block-title">Feynman Dump: Explain stdout/stdin/stderr</div><div class="block-desc">Voice-record yourself explaining pipes. No notes allowed.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">10:00–11:00</div><div class="block-body"><div class="block-title">Permissions & Ownership Warfare</div><div class="block-desc">chmod, chown, umask, sticky bit — build a permission matrix</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Spaced Review: Flashcard Blast</div><div class="block-desc">Anki deck: 28 commands, flags, use-cases. Self-grade.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">20:00–21:00</div><div class="block-body"><div class="block-title">Build: Automated Backup Script v0.1</div><div class="block-desc">Real job: backup /etc to dated archive using only Day 1 tools</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label" style="margin-top:1.25rem">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># Navigation & Filesystem</div>
+      <div class="cmd-line">ls -lahR /var/log | head -50</div>
+      <div class="cmd-line">find / -name "*.conf" -type f 2>/dev/null</div>
+      <div class="cmd-line">chmod 750 script.sh && chown root:devops script.sh</div>
+      <div class="cmd-line">ln -s /etc/nginx/sites-available/app /etc/nginx/sites-enabled/</div>
+      <div class="cmd-comment"># PRODUCTION: disk usage audit</div>
+      <div class="cmd-line">du -sh /* | sort -rh | head -10</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Forensic File Hunt</span><span class="difficulty diff-2">MEDIUM</span></div>
+      <div class="challenge-task">Find all files modified in the last 24h, owned by root, larger than 1MB, and log them with timestamps to ~/audit.log — no GUI, no help. Timer: 15 min.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day1">
+    <div class="day-hero">
+      <div class="day-number">DAY 02 / 07</div>
+      <div class="day-name">Text Warfare — grep, awk, sed & Regex Domination</div>
+      <div class="day-tagline">The hacker's scalpel. Parse any log, any config, any data stream.</div>
+      <div class="day-badges"><span class="badge badge-b">TEXT PROCESSING</span><span class="badge badge-a">INTERLEAVING</span><span class="badge badge-p">FEYNMAN</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-blue)">35</div><div class="kpi-lbl">Patterns mastered</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-amber)">3</div><div class="kpi-lbl">Tools in depth</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-purple)">Day1+2</div><div class="kpi-lbl">Interleave mix</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–07:00</div><div class="block-body"><div class="block-title">Spaced Review: Day 1 Command Gauntlet</div><div class="block-desc">Reproduce yesterday's backup script from memory. No peeking.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:15–08:15</div><div class="block-body"><div class="block-title">grep Deep Dive: Patterns & Flags</div><div class="block-desc">-E -r -l -n -v -A -B -C — practice on real /var/log files</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">10:00–11:30</div><div class="block-body"><div class="block-title">awk + sed: Field Surgery</div><div class="block-desc">Parse access.log: extract IPs, count 404s, replace strings in-place</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Feynman: Teach grep vs awk vs sed</div><div class="block-desc">When do you reach for each? Explain with 3 real examples.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">20:00–21:00</div><div class="block-body"><div class="block-title">Build: Log Analyser — Production Grade</div><div class="block-desc">Extract top 10 IPs, flag 5xx errors, email alert stub</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># Log mining like a pro</div>
+      <div class="cmd-line">grep -E "(ERROR|FATAL|WARN)" /var/log/app.log | tail -100</div>
+      <div class="cmd-line">awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -10</div>
+      <div class="cmd-line">sed -i 's/old_password/new_password/g' config.env</div>
+      <div class="cmd-comment"># PRODUCTION: monitor 500 errors live</div>
+      <div class="cmd-line">tail -f /var/log/nginx/error.log | grep --color=always " 5[0-9][0-9] "</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Log Autopsy</span><span class="difficulty diff-3">HARD</span></div>
+      <div class="challenge-task">Given a 100K-line Nginx access.log: find the top 5 attacking IPs (most 404s), the busiest hour, and any POST requests to /admin. One-liner preferred. No Python.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day2">
+    <div class="day-hero">
+      <div class="day-number">DAY 03 / 07</div>
+      <div class="day-name">Script Engine — Logic, Loops & Error-Proof Automation</div>
+      <div class="day-tagline">You stop typing commands. You write code that runs itself.</div>
+      <div class="day-badges"><span class="badge badge-p">SCRIPTING</span><span class="badge badge-g">ACTIVE RECALL</span><span class="badge badge-a">INTERLEAVE</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-purple)">5</div><div class="kpi-lbl">Scripts shipped</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-green)">100%</div><div class="kpi-lbl">Error handling</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-blue)">Day1–3</div><div class="kpi-lbl">Interleave mix</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–06:30</div><div class="block-body"><div class="block-title">Recall Gauntlet: Days 1+2</div><div class="block-desc">Flashcard drill. 5 grep one-liners from memory. Time yourself.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:00–08:30</div><div class="block-body"><div class="block-title">Control Flow: if/elif/case/loops</div><div class="block-desc">Master conditionals, for/while/until, C-style loops, break/continue</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">10:00–11:30</div><div class="block-body"><div class="block-title">Functions + Error Handling Patterns</div><div class="block-desc">set -euo pipefail, trap, exit codes, logging framework</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Feynman: Explain set -euo pipefail</div><div class="block-desc">Why every production script needs it. What each flag does.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">20:00–21:30</div><div class="block-body"><div class="block-title">Build: Server Health Monitor Script</div><div class="block-desc">Checks CPU/RAM/disk/service status. Alerts via log. Runs via cron.</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># Production-grade script skeleton</div>
+      <div class="cmd-line">#!/usr/bin/env bash</div>
+      <div class="cmd-line">set -euo pipefail</div>
+      <div class="cmd-line">trap 'echo "ERROR at line $LINENO" >&2; exit 1' ERR</div>
+      <div class="cmd-line">readonly LOG_FILE="/var/log/monitor.log"</div>
+      <div class="cmd-line">log(){ echo "[$(date +%F_%T)] $*" | tee -a "$LOG_FILE"; }</div>
+      <div class="cmd-comment"># Check disk + alert</div>
+      <div class="cmd-line">df -h | awk '$5+0 > 80 {print "ALERT:",$6,$5}'</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Resilient Deploy Script</span><span class="difficulty diff-3">HARD</span></div>
+      <div class="challenge-task">Write a deploy.sh: pulls latest git tag, runs tests, backs up current binary, deploys new one, rolls back automatically on any failure. Must handle signals. Must log everything.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day3">
+    <div class="day-hero">
+      <div class="day-number">DAY 04 / 07</div>
+      <div class="day-name">Process Ops — Jobs, Signals & Performance Hacking</div>
+      <div class="day-tagline">You own every process on the machine. You decide who lives and dies.</div>
+      <div class="day-badges"><span class="badge badge-a">PROCESS MASTERY</span><span class="badge badge-b">ACTIVE RECALL</span><span class="badge badge-g">BUILD</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-amber)">12</div><div class="kpi-lbl">Signals mastered</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-green)">3</div><div class="kpi-lbl">Monitoring tools</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-purple)">Day1–4</div><div class="kpi-lbl">Interleave mix</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–06:30</div><div class="block-body"><div class="block-title">Spaced Review: Write monitor script blind</div><div class="block-desc">Reproduce Day 3 script from memory. Note every gap.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:00–08:00</div><div class="block-body"><div class="block-title">Process Management: ps, top, htop, lsof</div><div class="block-desc">Find zombie processes, trace open files, identify CPU hogs</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">10:00–11:30</div><div class="block-body"><div class="block-title">Jobs & Background Execution</div><div class="block-desc">bg, fg, nohup, disown, screen/tmux, parallel execution patterns</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Signals Feynman: SIGHUP, SIGKILL, SIGTERM</div><div class="block-desc">Why SIGKILL can't be trapped. When to use each signal.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">20:00–21:00</div><div class="block-body"><div class="block-title">Build: Process Watchdog Daemon</div><div class="block-desc">Monitors a service, restarts on crash, logs PID history</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># Process intelligence</div>
+      <div class="cmd-line">ps aux --sort=-%cpu | head -10</div>
+      <div class="cmd-line">lsof -i :8080 | grep LISTEN</div>
+      <div class="cmd-line">kill -SIGUSR1 $(pgrep nginx)</div>
+      <div class="cmd-comment"># PRODUCTION: watchdog pattern</div>
+      <div class="cmd-line">while ! pgrep -x "myapp" > /dev/null; do systemctl restart myapp; sleep 5; done &</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Memory Leak Hunter</span><span class="difficulty diff-3">HARD</span></div>
+      <div class="challenge-task">Find the top 3 processes eating memory, log their names + PIDs + memory% every 30s to a CSV, and automatically kill any process that exceeds 80% RAM. Gracefully handle SIGTERM.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day4">
+    <div class="day-hero">
+      <div class="day-number">DAY 05 / 07</div>
+      <div class="day-name">Net Recon — SSH Tunnels, APIs & Network Scripting</div>
+      <div class="day-tagline">You see the entire network. Every open port. Every handshake.</div>
+      <div class="day-badges"><span class="badge badge-r">NETWORKING</span><span class="badge badge-b">SSH MASTERY</span><span class="badge badge-a">BUILD</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-red)">8</div><div class="kpi-lbl">Network tools</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-blue)">SSH</div><div class="kpi-lbl">Tunnel types</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-amber)">Day1–5</div><div class="kpi-lbl">Interleave mix</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–06:30</div><div class="block-body"><div class="block-title">Recall Sprint: Days 1–4 One-Liners</div><div class="block-desc">20 commands from memory. Score yourself. Target: 18/20.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:00–08:00</div><div class="block-body"><div class="block-title">SSH Deep Dive: Keys, Tunnels, Config</div><div class="block-desc">Local/remote/dynamic port forwarding, ProxyJump, ControlMaster</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">10:00–11:30</div><div class="block-body"><div class="block-title">curl + wget + API Scripting</div><div class="block-desc">REST calls, auth headers, JSON parsing with jq, retry logic</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Feynman: SSH Tunneling to a 5-year-old</div><div class="block-desc">Draw it. Explain local vs remote vs dynamic. Gaps = study zones.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">20:00–21:00</div><div class="block-body"><div class="block-title">Build: API Health Checker + Alerter</div><div class="block-desc">Polls 5 endpoints, checks latency + status, logs + Slack webhook</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># SSH power moves</div>
+      <div class="cmd-line">ssh -L 8080:internal-db:5432 bastion-host -N -f</div>
+      <div class="cmd-line">ssh -J jumphost prod-server "tail -f /var/log/app.log"</div>
+      <div class="cmd-comment"># API scripting with jq</div>
+      <div class="cmd-line">curl -sf -H "Authorization: Bearer $TOKEN" https://api.example.com/health \</div>
+      <div class="cmd-line">  | jq -r '.status,.latency_ms'</div>
+      <div class="cmd-comment"># Port scan your own infra</div>
+      <div class="cmd-line">ss -tlnp | awk 'NR>1{print $4,$6}'</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Multi-Server SSH Orchestrator</span><span class="difficulty diff-3">HARD</span></div>
+      <div class="challenge-task">Write a script that SSHes into 10 servers in parallel, collects disk + uptime + last login, formats as a table, and sends it to a Slack webhook — all in under 30 seconds total.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day5">
+    <div class="day-hero">
+      <div class="day-number">DAY 06 / 07</div>
+      <div class="day-name">DevOps Hack — Docker, CI/CD & Infrastructure Scripting</div>
+      <div class="day-tagline">You automate the entire pipeline. Ship code while you sleep.</div>
+      <div class="day-badges"><span class="badge badge-r">DEVOPS</span><span class="badge badge-g">DOCKER</span><span class="badge badge-p">CI/CD</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-red)">10+</div><div class="kpi-lbl">Docker commands</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-green)">Full</div><div class="kpi-lbl">Pipeline built</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-purple)">Day1–6</div><div class="kpi-lbl">Interleave mix</div></div>
+    </div>
+
+    <div class="section-label">⏱ daily schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–06:30</div><div class="block-body"><div class="block-title">Full Stack Recall: Days 1–5</div><div class="block-desc">Pick 5 random commands per day from memory. 25 total. Score.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:00–08:00</div><div class="block-body"><div class="block-title">Docker Bash Integration</div><div class="block-desc">Script container builds, health checks, log streaming, cleanup crons</div></div><span class="block-type bt-recall">RECALL</span></div>
+      <div class="block"><div class="block-time">10:00–11:30</div><div class="block-body"><div class="block-title">CI/CD Pipeline Scripting</div><div class="block-desc">GitHub Actions shell steps, secrets handling, deploy gates</div></div><span class="block-type bt-inter">INTERLEAVE</span></div>
+      <div class="block"><div class="block-time">15:00–15:30</div><div class="block-body"><div class="block-title">Feynman: Immutable Infrastructure</div><div class="block-desc">Why we build Docker images not config-manage servers.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">20:00–21:30</div><div class="block-body"><div class="block-title">Build: Full Auto-Deploy Pipeline</div><div class="block-desc">git pull → build → test → container push → zero-downtime swap</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">⌨ core commands</div>
+    <div class="cmd-block">
+      <div class="cmd-comment"># Production Docker ops</div>
+      <div class="cmd-line">docker build -t myapp:$(git rev-parse --short HEAD) .</div>
+      <div class="cmd-line">docker run -d --restart=unless-stopped --name app myapp:latest</div>
+      <div class="cmd-line">docker ps --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'</div>
+      <div class="cmd-comment"># Zero-downtime swap</div>
+      <div class="cmd-line">docker stop app_old && docker rename app_new app_old || docker start app_old</div>
+    </div>
+
+    <div class="section-label">🎯 challenge</div>
+    <div class="challenge-box">
+      <div class="challenge-header"><span class="challenge-title">Zero-Downtime Deploy System</span><span class="difficulty diff-3">HARD</span></div>
+      <div class="challenge-task">Build a deploy.sh that does blue-green container swap: builds new image, health-checks it (must pass 3× /health), switches nginx upstream, keeps old container for 5-min rollback window.</div>
+    </div>
+  </div>
+
+  <div class="day-panel" id="day6">
+    <div class="day-hero" style="border-color:var(--bash-green)">
+      <div class="day-number">DAY 07 / 07 — FINAL EXAM</div>
+      <div class="day-name">God Mode — Integration, Portfolio & Proof of Mastery</div>
+      <div class="day-tagline">Today you prove you belong in the top 1%. Build something real. Ship it.</div>
+      <div class="day-badges"><span class="badge badge-g">CAPSTONE</span><span class="badge badge-p">PORTFOLIO</span><span class="badge badge-r">TOP 1%</span><span class="badge badge-a">PRODUCTION</span></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-green)">7</div><div class="kpi-lbl">Days integrated</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-red)">1</div><div class="kpi-lbl">Capstone shipped</div></div>
+      <div class="kpi-card"><div class="kpi-num" style="color:var(--bash-amber)">∞</div><div class="kpi-lbl">Mastery unlocked</div></div>
+    </div>
+
+    <div class="section-label">⏱ final day schedule</div>
+    <div class="schedule-grid">
+      <div class="block"><div class="block-time">06:00–07:00</div><div class="block-body"><div class="block-title">Full-Week Grand Recall</div><div class="block-desc">35 commands across all 6 days. Cold. No notes. Minimum 32/35 to pass.</div></div><span class="block-type bt-rep">SPACED REP</span></div>
+      <div class="block"><div class="block-time">07:15–09:00</div><div class="block-body"><div class="block-title">Capstone: Production DevOps Toolkit</div><div class="block-desc">Design phase: architecture, scripts list, failure modes</div></div><span class="block-type bt-build">BUILD</span></div>
+      <div class="block"><div class="block-time">09:00–14:00</div><div class="block-body"><div class="block-title">SHIP IT — 5-Hour Build Sprint</div><div class="block-desc">Full build: monitoring + deploy + security audit + recovery scripts</div></div><span class="block-type bt-build">BUILD</span></div>
+      <div class="block"><div class="block-time">14:30–15:30</div><div class="block-body"><div class="block-title">Code Review: Feynman Your Own Code</div><div class="block-desc">Record a 10-min walkthrough. Every line explained. Gaps = fixes.</div></div><span class="block-type bt-feyn">FEYNMAN</span></div>
+      <div class="block"><div class="block-time">16:00–17:00</div><div class="block-body"><div class="block-title">Portfolio Push + LinkedIn Post</div><div class="block-desc">GitHub README, usage docs, before/after impact metrics</div></div><span class="block-type bt-build">BUILD</span></div>
+    </div>
+
+    <div class="section-label">🏆 capstone project</div>
+    <div class="challenge-box" style="border-color:var(--bash-green)">
+      <div class="challenge-header"><span class="challenge-title">Production Server Ops Suite</span><span class="difficulty diff-3">GOD TIER</span></div>
+      <div class="challenge-task">Build a complete Bash toolkit: (1) health_monitor.sh — CPU/RAM/disk/service watchdog with alerts, (2) deploy.sh — blue-green zero-downtime deploy with rollback, (3) security_audit.sh — open ports, failed logins, file integrity check, (4) log_intel.sh — multi-server log aggregator with anomaly detection. All scripts: production-grade error handling, logging, dry-run mode, and help flags.</div>
+    </div>
+
+    <div class="section-label">📊 mastery progress tracker</div>
+    <div class="progress-track">
+      <div class="prog-row"><div class="prog-label">filesystem</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%;background:#1D9E75"></div></div><div class="prog-pct">100%</div></div>
+      <div class="prog-row"><div class="prog-label">text tools</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%;background:#185FA5"></div></div><div class="prog-pct">100%</div></div>
+      <div class="prog-row"><div class="prog-label">scripting</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:95%;background:#534AB7"></div></div><div class="prog-pct">95%</div></div>
+      <div class="prog-row"><div class="prog-label">processes</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:90%;background:#BA7517"></div></div><div class="prog-pct">90%</div></div>
+      <div class="prog-row"><div class="prog-label">networking</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:88%;background:#993556"></div></div><div class="prog-pct">88%</div></div>
+      <div class="prog-row"><div class="prog-label">devops</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:92%;background:#3B6D11"></div></div><div class="prog-pct">92%</div></div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="section-label">🧠 neuroscience rules — non-negotiable</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;background:var(--color-background-primary)">
+      <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px"><i class="ti ti-moon" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Sleep is training</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">7–9h mandatory. Hippocampus consolidates every command you touched into long-term memory during deep sleep. Cutting sleep cuts retention by 40%.</div>
+    </div>
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;background:var(--color-background-primary)">
+      <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px"><i class="ti ti-clock-pause" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>25/5 Pomodoro</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">25 min focus → 5 min break. Every 4 cycles → 20 min break. Prefrontal cortex needs glycogen recovery. This is not optional.</div>
+    </div>
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;background:var(--color-background-primary)">
+      <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px"><i class="ti ti-ban" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>No copy-paste</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Type every command. Muscle memory + semantic memory reinforce each other. Passive reading = 5% retention. Active typing = 75%.</div>
+    </div>
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;background:var(--color-background-primary)">
+      <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px"><i class="ti ti-error-404" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Errors are reps</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Every error you debug forges a stronger memory trace than 10 correct runs. Don't fix errors fast — understand them deeply first.</div>
+    </div>
+  </div>
+
+  <button onclick="sendPrompt('Generate the Day 1 Bash Hacker challenge with a practice terminal session and Anki flashcard deck for all 28 commands')" style="margin-top:1.5rem;width:100%;padding:12px;font-family:Rajdhani,sans-serif;font-size:15px;font-weight:600;cursor:pointer;border-radius:var(--border-radius-md)">Start Day 1 Training Session ↗</button>
+</div>
+
+<script>
+function showDay(idx){
+  document.querySelectorAll('.day-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  document.querySelectorAll('.dnav-btn').forEach((b,i)=>b.classList.toggle('sel',i===idx));
+}
+</script>
